@@ -1,0 +1,20 @@
+-- Total belanja per pelanggan
+SELECT p.nama, SUM(d.jumlah * pr.harga) AS total_belanja
+FROM pelanggan p
+JOIN pesanan ps ON ps.pelanggan_id = p.id
+JOIN detail_pesanan d ON d.pesanan_id = ps.id
+JOIN produk pr ON pr.id = d.produk_id
+GROUP BY p.id, p.nama
+ORDER BY total_belanja DESC;
+
+-- Pelanggan dengan lebih dari 1 pesanan
+SELECT p.nama, COUNT(ps.id) AS jumlah_pesanan
+FROM pelanggan p
+JOIN pesanan ps ON ps.pelanggan_id = p.id
+GROUP BY p.id, p.nama
+HAVING COUNT(ps.id) > 1;
+
+-- INSERT, UPDATE, DELETE (selalu pakai WHERE untuk UPDATE/DELETE)
+INSERT INTO pelanggan (nama, kota) VALUES ('Fani', 'Malang');
+UPDATE pelanggan SET kota = 'Surabaya' WHERE nama = 'Eko';
+DELETE FROM pelanggan WHERE nama = 'Fani';

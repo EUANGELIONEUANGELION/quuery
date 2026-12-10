@@ -1,0 +1,47 @@
+-- INNER JOIN: hanya yang punya pasangan
+SELECT p.nama, ps.id AS pesanan_id, ps.tanggal
+FROM pelanggan p
+INNER JOIN pesanan ps ON ps.pelanggan_id = p.id;
+
+-- LEFT JOIN: semua pelanggan, termasuk yang belum memesan
+SELECT p.nama, ps.id AS pesanan_id, ps.tanggal
+FROM pelanggan p
+LEFT JOIN pesanan ps ON ps.pelanggan_id = p.id;
+
+-- Data tanpa pasangan: pelanggan yang belum pernah memesan
+SELECT p.nama
+FROM pelanggan p
+LEFT JOIN pesanan ps ON ps.pelanggan_id = p.id
+WHERE ps.id IS NULL;
+
+-- Data tanpa pasangan: produk yang belum pernah terjual
+SELECT pr.nama
+FROM produk pr
+LEFT JOIN detail_pesanan d ON d.produk_id = pr.id
+WHERE d.id IS NULL;
+
+-- Gabung empat tabel
+SELECT p.nama AS pelanggan, pr.nama AS produk, d.jumlah, pr.harga,
+       d.jumlah * pr.harga AS subtotal
+FROM pelanggan p
+JOIN pesanan ps ON ps.pelanggan_id = p.id
+JOIN detail_pesanan d ON d.pesanan_id = ps.id
+JOIN produk pr ON pr.id = d.produk_id
+ORDER BY p.nama;
+
+-- Filter setelah JOIN: pelanggan dari Surabaya
+SELECT p.nama AS pelanggan, pr.nama AS produk, d.jumlah
+FROM pelanggan p
+JOIN pesanan ps ON ps.pelanggan_id = p.id
+JOIN detail_pesanan d ON d.pesanan_id = ps.id
+JOIN produk pr ON pr.id = d.produk_id
+WHERE p.kota = 'Surabaya';
+
+-- Subtotal untuk pesanan tanggal tertentu
+SELECT p.nama AS pelanggan, pr.nama AS produk,
+       d.jumlah * pr.harga AS subtotal
+FROM pelanggan p
+JOIN pesanan ps ON ps.pelanggan_id = p.id
+JOIN detail_pesanan d ON d.pesanan_id = ps.id
+JOIN produk pr ON pr.id = d.produk_id
+WHERE ps.tanggal = '2026-11-01';

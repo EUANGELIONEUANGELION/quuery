@@ -1,0 +1,16 @@
+-- 1. Pelanggan dari Jakarta
+SELECT id, nama, kota FROM pelanggan WHERE kota = 'Jakarta';
+
+-- 2. Nama dan harga produk, termurah dulu
+SELECT nama, harga FROM produk ORDER BY harga ASC;
+
+-- 3. Dua produk termahal
+SELECT nama, harga FROM produk ORDER BY harga DESC LIMIT 2;
+
+-- 4. Aksesoris di bawah 400.000
+SELECT nama, harga FROM produk
+WHERE kategori = 'Aksesoris' AND harga < 400000;
+
+-- 5. Pelanggan berawalan A atau E
+SELECT nama FROM pelanggan
+WHERE nama LIKE 'A%' OR nama LIKE 'E%';

@@ -1,0 +1,24 @@
+-- Pola umum
+SELECT kolom
+FROM tabel
+WHERE kondisi
+ORDER BY kolom
+LIMIT jumlah;
+
+-- Semua kolom vs kolom tertentu
+SELECT * FROM pelanggan;
+SELECT nama, kota FROM pelanggan;
+
+-- Filter
+SELECT nama, kota FROM pelanggan WHERE kota = 'Surabaya';
+SELECT * FROM produk WHERE kategori = 'Aksesoris' AND harga > 200000;
+
+-- Pola teks
+SELECT * FROM pelanggan WHERE nama LIKE 'C%';
+
+-- Urut dan batasi
+SELECT * FROM produk ORDER BY harga DESC LIMIT 3;
+
+-- Cek NULL
+SELECT * FROM pesanan WHERE tanggal IS NULL;
+SELECT * FROM pesanan WHERE tanggal IS NOT NULL;
